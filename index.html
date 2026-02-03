@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afandina Cafe</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Naskh Arabic', system-ui, sans-serif;
+            background-color: #fef7ed;
+            color: #451a03;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+        
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .header.scrolled .logo {
+            color: #92400e;
+        }
+        
+        .nav-desktop {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .nav-desktop {
+                display: flex;
+                gap: 0.5rem;
+            }
+        }
+        
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: white;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .header.scrolled .nav-btn {
+            color: #92400e;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .header.scrolled .nav-btn:hover {
+            background: #fff7ed;
+        }
+        
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .header.scrolled .menu-toggle {
+            color: #92400e;
+        }
+        
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+        }
+        
+        .mobile-menu.open {
+            display: block;
+        }
+        
+        .mobile-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            color: #92400e;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            text-align: right;
+        }
+        
+        .mobile-nav-btn:hover {
+            background: #fff7ed;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #78350f 100%);
+            overflow: hidden;
+        }
+        
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+        
+        /* تعديل اللوجو هنا - الدائرة الكبيرة الحلوة */
+        .logo-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .logo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 
+                        inset 0 0 30px rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        @media (min-width: 768px) {
+            .logo-container {
+                width: 240px;
+                height: 240px;
+                padding: 0.75rem;
+            }
+        }
+        
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            transition: transform 0.4s ease;
+        }
+        
+        .logo-container:hover .logo-img {
+            transform: scale(1.1);
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 4.5rem;
+            }
+        }
+        
+        .hero-title span:last-child {
+            color: #fcd34d;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: #92400e;
+            border: none;
+            border-radius: 9999px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-btn:hover {
+            background: #fff7ed;
+            transform: scale(1.05);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 128px;
+            background: linear-gradient(to top, #fef7ed, transparent);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 5rem 1rem;
+        }
+        
+        .section-alt {
+            background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-icon svg {
+            width: 32px;
+            height: 32px;
+            color: #92400e;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #78350f;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #92400e;
+        }
+        
+        /* Menu Tabs */
+        .menu-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .menu-tab {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: white;
+            color: #92400e;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .menu-tab:hover {
+            background: #fff7ed;
+        }
+        
+        .menu-tab.active {
+            background: #92400e;
+            color: white;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .menu-item:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .menu-item-icon {
+            width: 40px;
+            height: 40px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .menu-item-icon svg {
+            width: 20px;
+            height: 20px;
+            color: #92400e;
+        }
+        
+        .menu-item-name {
+            font-weight: 600;
+            color: #78350f;
+        }
+        
+        .menu-item-price {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .menu-item-price span:first-child {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #92400e;
+        }
+        
+        .menu-item-price span:last-child {
+            font-size: 0.875rem;
+            color: #a16207;
+        }
+        
+        /* Working Hours */
+        .hours-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .hours-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #dcfce7;
+            border-radius: 9999px;
+            margin-bottom: 2rem;
+        }
+        
+        .hours-badge svg {
+            width: 20px;
+            height: 20px;
+            color: #16a34a;
+        }
+        
+        .hours-badge span {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #16a34a;
+        }
+        
+        .hours-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: #fffbeb;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hours-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .hours-day {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #78350f;
+            font-weight: 500;
+        }
+        
+        .hours-time {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .hours-time span:first-child {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #92400e;
+        }
+        
+        .hours-status {
+            padding: 0.25rem 0.75rem;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        /* Branches */
+        .branches-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .branches-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .branch-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .branch-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .branch-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .branch-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #78350f;
+        }
+        
+        .branch-icon {
+            width: 40px;
+            height: 40px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .branch-icon svg {
+            width: 20px;
+            height: 20px;
+            color: #92400e;
+        }
+        
+        .branch-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .branch-info svg {
+            width: 20px;
+            height: 20px;
+            color: #a16207;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        
+        .branch-info p {
+            color: #92400e;
+            line-height: 1.5;
+        }
+        
+        .branch-phone {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .branch-phone svg {
+            width: 20px;
+            height: 20px;
+            color: #a16207;
+        }
+        
+        .branch-phone a {
+            color: #92400e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .branch-phone a:hover {
+            color: #78350f;
+        }
+        
+        .branch-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #fef3c7;
+        }
+        
+        .branch-status span {
+            font-size: 0.875rem;
+            color: #16a34a;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .contact-banner {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            border-radius: 1rem;
+            color: white;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-banner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+        
+        .contact-banner h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-banner p {
+            color: #fef3c7;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-banner p {
+                margin-bottom: 0;
+            }
+        }
+        
+        .contact-phones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .contact-phone {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            color: white;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        
+        .contact-phone:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .contact-phone svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        /* Comments */
+        .comments-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .comments-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .comment-form {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comment-form h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #78350f;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group label svg {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            margin-left: 0.25rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #fed7aa;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+        
+        .form-input::placeholder {
+            color: #a16207;
+        }
+        
+        textarea.form-input {
+            resize: none;
+            min-height: 100px;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .star-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: transform 0.15s;
+        }
+        
+        .star-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .star-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .star-filled {
+            fill: #facc15;
+            color: #facc15;
+        }
+        
+        .star-empty {
+            fill: #e5e7eb;
+            color: #e5e7eb;
+        }
+        
+        .rating-value {
+            color: #92400e;
+            font-size: 0.875rem;
+            margin-right: 0.75rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: #92400e;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        
+        .submit-btn:hover {
+            background: #78350f;
+        }
+        
+        .submit-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .comments-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .comments-list::-webkit-scrollbar-track {
+            background: #fef3c7;
+            border-radius: 3px;
+        }
+        
+        .comments-list::-webkit-scrollbar-thumb {
+            background: #c19a6b;
+            border-radius: 3px;
+        }
+        
+        .comment-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comment-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-avatar svg {
+            width: 20px;
+            height: 20px;
+            color: #92400e;
+        }
+        
+        .user-info h4 {
+            font-weight: 600;
+            color: #78350f;
+        }
+        
+        .user-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            color: #a16207;
+        }
+        
+        .user-info span svg {
+            width: 14px;
+            height: 14px;
+        }
+        
+        .comment-text {
+            color: #92400e;
+            line-height: 1.6;
+        }
+        
+        .no-comments {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .no-comments svg {
+            width: 48px;
+            height: 48px;
+            color: #fcd34d;
+            margin-bottom: 1rem;
+        }
+        
+        .no-comments p {
+            color: #92400e;
+        }
+        
+        .no-comments span {
+            display: block;
+            font-size: 0.875rem;
+            color: #a16207;
+            margin-top: 0.5rem;
+        }
+        
+        .avg-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border-radius: 9999px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .avg-rating-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #92400e;
+        }
+        
+        .avg-rating-count {
+            color: #a16207;
+            font-size: 0.875rem;
+        }
+        
+        /* Management */
+        .management-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .management-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .management-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .management-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .management-card.owner {
+            box-shadow: 0 0 0 2px #f59e0b, 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .manager-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .manager-avatar.owner {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .manager-avatar:not(.owner) {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .manager-avatar svg {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .manager-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #78350f;
+            margin-bottom: 0.5rem;
+        }
+        
+        .manager-role {
+            color: #92400e;
+            margin-bottom: 1rem;
+        }
+        
+        .manager-phones {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .manager-phone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #fffbeb;
+            border-radius: 0.5rem;
+            color: #92400e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .manager-phone:hover {
+            background: #fef3c7;
+        }
+        
+        .manager-phone svg {
+            width: 16px;
+            height: 16px;
+            color: #a16207;
+        }
+        
+        .owner-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.25rem 0.75rem;
+            background: #f59e0b;
+            color: white;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #78350f;
+            color: white;
+            padding: 3rem 1rem 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand svg {
+            width: 32px;
+            height: 32px;
+            color: #fcd34d;
+        }
+        
+        .footer-desc {
+            color: #fed7aa;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.2s;
+        }
+        
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .footer-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links button {
+            background: none;
+            border: none;
+            color: #fed7aa;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .footer-links button:hover {
+            color: white;
+        }
+        
+        .footer-contact {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-contact svg {
+            width: 20px;
+            height: 20px;
+            color: #fcd34d;
+            flex-shrink: 0;
+        }
+        
+        .footer-contact a {
+            color: #fed7aa;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-contact a:hover {
+            color: white;
+        }
+        
+        .footer-hours {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-hours svg {
+            width: 20px;
+            height: 20px;
+            color: #22c55e;
+        }
+        
+        .footer-hours span {
+            color: #86efac;
+            font-weight: 500;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-bottom-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-bottom-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+        
+        .footer-bottom p {
+            color: #fed7aa;
+            font-size: 0.875rem;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .footer-bottom-links button {
+            background: none;
+            border: none;
+            color: #fed7aa;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .footer-bottom-links button:hover {
+            color: white;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 500;
+            z-index: 9999;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .toast.success {
+            background: #22c55e;
+        }
+        
+        .toast.error {
+            background: #ef4444;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Icons Component
+        const Icon = ({ name, size = 24, className = "" }) => {
+            const icons = {
+                coffee: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" x2="6.01" y1="1" y2="4"/><line x1="10" x2="10.01" y1="1" y2="4"/><line x1="14" x2="14.01" y1="1" y2="4"/></svg>,
+                menu: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>,
+                x: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>,
+                clock: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+                mapPin: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>,
+                messageCircle: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>,
+                users: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+                chevronDown: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m6 9 6 6 6-6"/></svg>,
+                sparkles: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>,
+                calendar: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>,
+                navigation: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>,
+                phone: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>,
+                star: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+                send: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>,
+                user: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
+                quote: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>,
+                crown: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>,
+                instagram: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>,
+                facebook: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>,
+                twitter: <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>,
+            };
+            return icons[name] || null;
+        };
+        
+        // Toast Component
+        const Toast = ({ message, type, onClose }) => {
+            useEffect(() => {
+                const timer = setTimeout(onClose, 3000);
+                return () => clearTimeout(timer);
+            }, [onClose]);
+            
+            return (
+                <div className={`toast ${type}`}>{message}</div>
+            );
+        };
+        
+        // Header Component
+        const Header = () => {
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+            const [isScrolled, setIsScrolled] = useState(false);
+            
+            useEffect(() => {
+                const handleScroll = () => setIsScrolled(window.scrollY > 100);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            
+            const scrollToSection = (id) => {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                setIsMenuOpen(false);
+            };
+            
+            const navItems = [
+                { id: 'home', label: 'الصفحة الرئيسية' },
+                { id: 'menu', label: 'قائمة الطعام' },
+                { id: 'hours', label: 'وقت العمل' },
+                { id: 'branches', label: 'عناوين الفروع' },
+                { id: 'comments', label: 'التعليقات' },
+                { id: 'management', label: 'الإدارة' },
+            ];
+            
+            return (
+                <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+                    <div className="header-content">
+                        <div className="logo">
+                            <Icon name="coffee" size={32} />
+                            <span>Afandina Cafe</span>
+                        </div>
+                        <nav className="nav-desktop">
+                            {navItems.map(item => (
+                                <button key={item.id} className="nav-btn" onClick={() => scrollToSection(item.id)}>
+                                    {item.label}
+                                </button>
+                            ))}
+                        </nav>
+                        <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                            <Icon name={isMenuOpen ? 'x' : 'menu'} size={24} />
+                        </button>
+                    </div>
+                    <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
+                        {navItems.map(item => (
+                            <button key={item.id} className="mobile-nav-btn" onClick={() => scrollToSection(item.id)}>
+                                <span>{item.label}</span>
+                            </button>
+                        ))}
+                    </div>
+                </header>
+            );
+        };
+        
+        // Hero Component
+        const Hero = () => {
+            const scrollToMenu = () => {
+                document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            return (
+                <section id="home" className="hero">
+                    <div className="hero-pattern"></div>
+                    <div className="hero-content">
+                        <div className="logo-container">
+                            <img src="logo.png" alt="Afandina Cafe Logo" className="logo-img" />
+                        </div>
+                        <h1 className="hero-title">
+                            <span>Afandina</span>
+                            <span>Cafe</span>
+                        </h1>
+                        <p className="hero-subtitle">تجربة قهوة مصرية أصيلة في قلب الإسكندرية</p>
+                        <p className="hero-description">حيث تلتقي التقاليد العريقة مع الذوق الرفيع</p>
+                        <button className="hero-btn" onClick={scrollToMenu}>
+                            <Icon name="coffee" size={20} />
+                            اكتشف قائمتنا
+                        </button>
+                        <div className="scroll-indicator">
+                            <Icon name="chevronDown" size={32} className="text-white/60" />
+                        </div>
+                    </div>
+                    <div className="hero-gradient"></div>
+                </section>
+            );
+        };
+        
+        // Menu Data
+        const menuData = [
+            {
+                id: 'hot-drinks',
+                name: 'مشروبات ساخنة',
+                items: [
+                    { name: 'شاي', price: 20 },
+                    { name: 'شاي براد', price: 28 },
+                    { name: 'شاي نكهات', price: 25 },
+                    { name: 'شاي براد ميكس', price: 35 },
+                    { name: 'شاي زبدة حليب', price: 38 },
+                    { name: 'شاي حليب', price: 33 },
+                    { name: 'ينسون', price: 28 },
+                    { name: 'نعناع', price: 28 },
+                    { name: 'كركديه', price: 28 },
+                    { name: 'شاي أخضر', price: 28 },
+                    { name: 'كوكتيل أعشاب', price: 45 },
+                    { name: 'حمص شام', price: 42 },
+                    { name: 'ليمون سخن', price: 32 },
+                    { name: 'هوت سيدر', price: 42 },
+                    { name: 'فيتامين سي', price: 38 },
+                    { name: 'قرفة', price: 35 },
+                    { name: 'حلبة', price: 38 },
+                    { name: 'قرفة حليب', price: 48 },
+                    { name: 'قرفة وجوز هند حليب', price: 58 },
+                    { name: 'سحلب مكسرات', price: 48 },
+                    { name: 'سحلب فواكه', price: 65 },
+                    { name: 'سحلب نوتيلا', price: 65 },
+                    { name: 'سحلب بستاشيو', price: 65 },
+                    { name: 'سحلب لوتس', price: 65 },
+                    { name: 'سحلب كيندر', price: 65 },
+                    { name: 'هوت شوكليت', price: 52 },
+                    { name: 'هوت شوكليت وايت', price: 52 },
+                ]
+            },
+            {
+                id: 'coffee',
+                name: 'القهوة',
+                items: [
+                    { name: 'قهوة تركي', price: 30 },
+                    { name: 'قهوة بندق', price: 40 },
+                    { name: 'قهوة محوج', price: 35 },
+                    { name: 'قهوة محوج دبل', price: 42 },
+                    { name: 'قهوة فرنساوي', price: 42 },
+                    { name: 'قهوة نوتيلا', price: 45 },
+                    { name: 'قهوة لوتس', price: 45 },
+                    { name: 'قهوة بستاشيو', price: 45 },
+                    { name: 'قهوة بلف', price: 45 },
+                    { name: 'نسكافيه', price: 53 },
+                    { name: 'نسكافيه بلاك', price: 42 },
+                    { name: 'كوفي ميكس', price: 38 },
+                    { name: 'اسبريسو سنجل', price: 38 },
+                    { name: 'اسبريسو دبل', price: 48 },
+                    { name: 'اسبريسو أمريكانو', price: 42 },
+                    { name: 'ميكاتو', price: 58 },
+                    { name: 'ميكاتو دبل', price: 52 },
+                    { name: 'قهوة خضراء', price: 42 },
+                    { name: 'اسبانيش لاتيه', price: 58 },
+                    { name: 'فلات وايت', price: 60 },
+                    { name: 'أمريكانو', price: 45 },
+                    { name: 'كابتشينو', price: 60 },
+                    { name: 'لاتيه', price: 60 },
+                    { name: 'موكا', price: 60 },
+                    { name: 'وايت موكا', price: 60 },
+                ]
+            },
+            {
+                id: 'iced-coffee',
+                name: 'آيس كوفي',
+                items: [
+                    { name: 'آيس لاتيه', price: 52 },
+                    { name: 'آيس كابتشينو', price: 52 },
+                    { name: 'آيس أمريكانو', price: 52 },
+                    { name: 'آيس موكا', price: 52 },
+                    { name: 'آيس وايت موكا', price: 52 },
+                    { name: 'آيس سبانش لاتيه', price: 58 },
+                    { name: 'آيس نوتيلا', price: 52 },
+                    { name: 'آيس نسكافيه', price: 52 },
+                    { name: 'آيس كوفي صادي', price: 52 },
+                ]
+            },
+            {
+                id: 'frappe',
+                name: 'فرابيه',
+                items: [
+                    { name: 'فرابيه كلاسيك', price: 52 },
+                    { name: 'فرابيه كراميل', price: 57 },
+                    { name: 'فرابيه بستاشيو', price: 57 },
+                    { name: 'فرابيه فواكه', price: 57 },
+                    { name: 'فرابيه لوتس', price: 57 },
+                    { name: 'فرابيه نوتيلا', price: 57 },
+                    { name: 'فرابيه كيندر', price: 57 },
+                ]
+            },
+            {
+                id: 'milkshake',
+                name: 'ميلك شيك',
+                items: [
+                    { name: 'أوريو', price: 55 },
+                    { name: 'لوتس', price: 55 },
+                    { name: 'نوتيلا', price: 55 },
+                    { name: 'شوكليت', price: 55 },
+                    { name: 'فانيليا', price: 55 },
+                    { name: 'فراولة', price: 55 },
+                    { name: 'مانجو', price: 55 },
+                    { name: 'بلو بيري', price: 55 },
+                    { name: 'باشن فروت', price: 55 },
+                    { name: 'بستاشيو', price: 55 },
+                    { name: 'كيندر', price: 55 },
+                ]
+            },
+            {
+                id: 'juices',
+                name: 'عصائر طازجة',
+                items: [
+                    { name: 'مانجو', price: 55 },
+                    { name: 'فراولة', price: 45 },
+                    { name: 'جوافة', price: 45 },
+                    { name: 'ميكس بيري', price: 45 },
+                    { name: 'برتقال', price: 45 },
+                    { name: 'ليمون', price: 45 },
+                    { name: 'ليمون نعناع', price: 45 },
+                    { name: 'بطيخ', price: 45 },
+                    { name: 'كانتالوب', price: 45 },
+                    { name: 'موز باللبن', price: 45 },
+                    { name: 'بلح باللبن', price: 45 },
+                    { name: 'بينا كولادا', price: 45 },
+                    { name: 'زبادي خلاط', price: 58 },
+                ]
+            },
+            {
+                id: 'desserts',
+                name: 'حلويات',
+                items: [
+                    { name: 'مولتن كيك', price: 80 },
+                    { name: 'تشيز كيك', price: 65 },
+                    { name: 'وافل', price: 85 },
+                    { name: 'بان كيك', price: 65 },
+                    { name: 'أم علي', price: 65 },
+                    { name: 'أرز باللبن', price: 55 },
+                    { name: 'كرواسون', price: 60 },
+                ]
+            },
+        ];
+        
+        // Menu Component
+        const Menu = () => {
+            const [activeTab, setActiveTab] = useState('hot-drinks');
+            
+            return (
+                <section id="menu" className="section">
+                    <div className="container">
+                        <div className="section-header">
+                            <div className="section-icon">
+                                <Icon name="coffee" />
+                            </div>
+                            <h2 className="section-title">قائمتنا</h2>
+                            <p className="section-subtitle">تشكيلتنا المتنوعة من المشروبات والحلويات</p>
+                        </div>
+                        <div className="menu-tabs">
+                            {menuData.map(cat => (
+                                <button
+                                    key={cat.id}
+                                    className={`menu-tab ${activeTab === cat.id ? 'active' : ''}`}
+                                    onClick={() => setActiveTab(cat.id)}
+                                >
+                                    {cat.name}
+                                </button>
+                            ))}
+                        </div>
+                        <div className="menu-grid">
+                            {menuData.find(c => c.id === activeTab)?.items.map((item, i) => (
+                                <div key={i} className="menu-item">
+                                    <div className="menu-item-info">
+                                        <div className="menu-item-icon">
+                                            <Icon name="coffee" size={20} />
+                                        </div>
+                                        <span className="menu-item-name">{item.name}</span>
+                                    </div>
+                                    <div className="menu-item-price">
+                                        <span>{item.price}</span>
+                                        <span>جنيه</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Working Hours Component
+        const WorkingHours = () => {
+            return (
+                <section id="hours" className="section section-alt">
+                    <div className="container">
+                        <div className="section-header">
+                            <div className="section-icon">
+                                <Icon name="clock" />
+                            </div>
+                            <h2 className="section-title">وقت العمل</h2>
+                            <p className="section-subtitle">نحن في خدمتكم على مدار الساعة</p>
+                        </div>
+                        <div className="hours-card">
+                            <div className="hours-badge">
+                                <Icon name="sparkles" size={20} />
+                                <span>مفتوح 24 ساعة طوال أيام الأسبوع</span>
+                            </div>
+                            {[
+                                { day: 'السبت - الخميس', hours: '24 ساعة' },
+                                { day: 'الجمعة', hours: '24 ساعة' },
+                                { day: 'الأعياد الرسمية', hours: '24 ساعة' },
+                            ].map((item, i) => (
+                                <div key={i} className="hours-row">
+                                    <div className="hours-day">
+                                        <Icon name="calendar" size={20} />
+                                        <span>{item.day}</span>
+                                    </div>
+                                    <div className="hours-time">
+                                        <span>{item.hours}</span>
+                                        <span className="hours-status">مفتوح</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Branches Component
+        const Branches = () => {
+            const branches = [
+                {
+                    name: 'الفرع الأول',
+                    address: '5 شارع البورصة التجارية القديمة - المنشية - الإسكندرية',
+                    phone: '01008942771',
+                },
+                {
+                    name: 'الفرع الثاني',
+                    address: '5 شارع سكر متفرع من شارع فؤاد - الإسكندرية',
+                    phone: '01200930069',
+                },
+                {
+                    name: 'الفرع الثالث',
+                    address: '15 شارع الشهداء - محطة الرمل - الإسكندرية',
+                    phone: '01200776377',
+                },
+            ];
+            
+            return (
+                <section id="branches" className="section">
+                    <div className="container">
+                        <div className="section-header">
+                            <div className="section-icon">
+                                <Icon name="mapPin" />
+                            </div>
+                            <h2 className="section-title">عناوين الفروع</h2>
+                            <p className="section-subtitle">زورونا في أحد فروعنا الثلاثة</p>
+                        </div>
+                        <div className="branches-grid">
+                            {branches.map((branch, i) => (
+                                <div key={i} className="branch-card">
+                                    <div className="branch-header">
+                                        <h3 className="branch-name">{branch.name}</h3>
+                                        <div className="branch-icon">
+                                            <Icon name="mapPin" size={20} />
+                                        </div>
+                                    </div>
+                                    <div className="branch-info">
+                                        <Icon name="navigation" size={20} />
+                                        <p>{branch.address}</p>
+                                    </div>
+                                    <div className="branch-phone">
+                                        <Icon name="phone" size={20} />
+                                        <a href={`tel:${branch.phone}`}>{branch.phone}</a>
+                                    </div>
+                                    <div className="branch-status">
+                                        <span className="status-dot"></span>
+                                        <span>مفتوح الآن</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="contact-banner">
+                            <div>
+                                <h3>نحن في انتظاركم</h3>
+                                <p>اتصل بنا للحجز أو الاستعلام</p>
+                            </div>
+                            <div className="contact-phones">
+                                {branches.map((b, i) => (
+                                    <a key={i} href={`tel:${b.phone}`} className="contact-phone">
+                                        <Icon name="phone" size={16} />
+                                        {b.phone}
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Comments Component
+        const Comments = () => {
+            const [comments, setComments] = useState([
+                { id: 1, name: 'أحمد محمد', rating: 5, text: 'تجربة رائعة! القهوة ممتازة والجو جميل جداً.', date: '2024-01-15' },
+                { id: 2, name: 'ebrahim el said', rating: 4, text: 'الحلويات لذيذة جداً والخدمة ممتازة.', date: '2024-01-14' },
+                { id: 3, name: 'محمد حسن', rating: 5, text: 'أفضل كافيه في الإسكندرية! الأسعار مناسبة.', date: '2024-01-13' },
+            ]);
+            const [newName, setNewName] = useState('');
+            const [newRating, setNewRating] = useState(5);
+            const [newText, setNewText] = useState('');
+            const [toast, setToast] = useState(null);
+            
+            const showToast = (message, type) => {
+                setToast({ message, type });
+            };
+            
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (!newName.trim()) {
+                    showToast('الرجاء كتابة اسمك', 'error');
+                    return;
+                }
+                if (!newText.trim()) {
+                    showToast('الرجاء كتابة تعليق', 'error');
+                    return;
+                }
+                const comment = {
+                    id: Date.now(),
+                    name: newName,
+                    rating: newRating,
+                    text: newText,
+                    date: new Date().toISOString().split('T')[0],
+                };
+                setComments([comment, ...comments]);
+                setNewName('');
+                setNewText('');
+                setNewRating(5);
+                showToast('تم إضافة تعليقك بنجاح!', 'success');
+            };
+            
+            const avgRating = comments.length ? (comments.reduce((a, c) => a + c.rating, 0) / comments.length).toFixed(1) : 0;
+            
+            return (
+                <section id="comments" className="section section-alt">
+                    <div className="container">
+                        <div className="section-header">
+                            <div className="section-icon">
+                                <Icon name="messageCircle" />
+                            </div>
+                            <h2 className="section-title">التعليقات والتقييمات</h2>
+                            <p className="section-subtitle">شاركنا رأيك وتقييمك للكافيه</p>
+                            {comments.length > 0 && (
+                                <div className="avg-rating">
+                                    <span className="avg-rating-value">{avgRating}</span>
+                                    <div>
+                                        {[1, 2, 3, 4, 5].map(s => (
+                                            <Icon key={s} name="star" size={20} className={s <= Math.round(avgRating) ? 'star-filled' : 'star-empty'} />
+                                        ))}
+                                    </div>
+                                    <span className="avg-rating-count">من {comments.length} تقييم</span>
+                                </div>
+                            )}
+                        </div>
+                        <div className="comments-grid">
+                            <div className="comment-form">
+                                <h3><Icon name="quote" size={20} /> أضف تعليقك</h3>
+                                <form onSubmit={handleSubmit}>
+                                    <div className="form-group">
+                                        <label><Icon name="user" size={16} /> اسمك</label>
+                                        <input
+                                            type="text"
+                                            className="form-input"
+                                            placeholder="أدخل اسمك"
+                                            value={newName}
+                                            onChange={e => setNewName(e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="form-group">
+                                        <label><Icon name="star" size={16} /> التقييم</label>
+                                        <div className="star-rating">
+                                            {[1, 2, 3, 4, 5].map(s => (
+                                                <button
+                                                    key={s}
+                                                    type="button"
+                                                    className="star-btn"
+                                                    onClick={() => setNewRating(s)}
+                                                >
+                                                    <Icon name="star" size={24} className={s <= newRating ? 'star-filled' : 'star-empty'} />
+                                                </button>
+                                            ))}
+                                            <span className="rating-value">{newRating} من 5</span>
+                                        </div>
+                                    </div>
+                                    <div className="form-group">
+                                        <label><Icon name="messageCircle" size={16} /> التعليق</label>
+                                        <textarea
+                                            className="form-input"
+                                            placeholder="شاركنا تجربتك..."
+                                            rows={4}
+                                            value={newText}
+                                            onChange={e => setNewText(e.target.value)}
+                                        />
+                                    </div>
+                                    <button type="submit" className="submit-btn">
+                                        <Icon name="send" size={18} />
+                                        إرسال التعليق
+                                    </button>
+                                </form>
+                            </div>
+                            <div className="comments-list">
+                                {comments.length === 0 ? (
+                                    <div className="no-comments">
+                                        <Icon name="messageCircle" size={48} />
+                                        <p>لا يوجد تعليقات حتى الآن</p>
+                                        <span>كن أول من يضيف تعليق!</span>
+                                    </div>
+                                ) : (
+                                    comments.map(c => (
+                                        <div key={c.id} className="comment-card">
+                                            <div className="comment-header">
+                                                <div className="comment-user">
+                                                    <div className="user-avatar">
+                                                        <Icon name="user" size={20} />
+                                                    </div>
+                                                    <div className="user-info">
+                                                        <h4>{c.name}</h4>
+                                                        <span><Icon name="calendar" size={14} /> {new Date(c.date).toLocaleDateString('ar-EG')}</span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    {[1, 2, 3, 4, 5].map(s => (
+                                                        <Icon key={s} name="star" size={18} className={s <= c.rating ? 'star-filled' : 'star-empty'} />
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <p className="comment-text">{c.text}</p>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                    {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+                </section>
+            );
+        };
+        
+        // Management Component
+        const Management = () => {
+            const managers = [
+                {
+                    name: 'Mr Afandina',
+                    role: 'صاحب الكافيه',
+                    phones: ['01200930069', '01200776377'],
+                    isOwner: true,
+                },
+                {
+                    name: 'Mr Seif Afandina',
+                    role: 'ابن Mr Afandina الأكبر',
+                    phones: ['01226002282'],
+                    isOwner: false,
+                },
+                {
+                    name: 'Mr Zain Afandina',
+                    role: 'الابن الأصغر ل Mr Afandina',
+                    phones: ['01008942771'],
+                    isOwner: false,
+                },
+            ];
+            
+            return (
+                <section id="management" className="section">
+                    <div className="container">
+                        <div className="section-header">
+                            <div className="section-icon">
+                                <Icon name="crown" />
+                            </div>
+                            <h2 className="section-title">الإدارة</h2>
+                            <p className="section-subtitle">فريق العمل المميز</p>
+                        </div>
+                        <div className="management-grid">
+                            {managers.map((m, i) => (
+                                <div key={i} className={`management-card ${m.isOwner ? 'owner' : ''}`}>
+                                    <div className={`manager-avatar ${m.isOwner ? 'owner' : ''}`}>
+                                        <Icon name={m.isOwner ? 'crown' : 'user'} size={40} />
+                                    </div>
+                                    <h3 className="manager-name">{m.name}</h3>
+                                    <p className="manager-role">{m.role}</p>
+                                    <div className="manager-phones">
+                                        {m.phones.map((p, j) => (
+                                            <a key={j} href={`tel:${p}`} className="manager-phone">
+                                                <Icon name="phone" size={16} />
+                                                {p}
+                                            </a>
+                                        ))}
+                                    </div>
+                                    {m.isOwner && <span className="owner-badge">المدير العام</span>}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Footer Component
+        const Footer = () => {
+            const scrollToSection = (id) => {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            return (
+                <footer className="footer">
+                    <div className="footer-grid">
+                        <div>
+                            <div className="footer-brand">
+                                <Icon name="coffee" size={32} />
+                                <span>Afandina Cafe</span>
+                            </div>
+                            <p className="footer-desc">تجربة قهوة مصرية أصيلة في قلب الإسكندرية.</p>
+                            <div className="social-links">
+                                <a href="#" className="social-link"><Icon name="instagram" size={20} /></a>
+                                <a href="#" className="social-link"><Icon name="facebook" size={20} /></a>
+                                <a href="#" className="social-link"><Icon name="twitter" size={20} /></a>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 className="footer-title">روابط سريعة</h4>
+                            <ul className="footer-links">
+                                {['home', 'menu', 'hours', 'branches', 'comments', 'management'].map(id => (
+                                    <li key={id}>
+                                        <button onClick={() => scrollToSection(id)}>
+                                            {id === 'home' && 'الصفحة الرئيسية'}
+                                            {id === 'menu' && 'قائمة الطعام'}
+                                            {id === 'hours' && 'وقت العمل'}
+                                            {id === 'branches' && 'عناوين الفروع'}
+                                            {id === 'comments' && 'التعليقات'}
+                                            {id === 'management' && 'الإدارة'}
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 className="footer-title">اتصل بنا</h4>
+                            <div className="footer-contact">
+                                <Icon name="phone" size={20} />
+                                <a href="tel:01008942771">01008942771</a>
+                            </div>
+                            <div className="footer-contact">
+                                <Icon name="phone" size={20} />
+                                <a href="tel:01200930069">01200930069</a>
+                            </div>
+                            <div className="footer-contact">
+                                <Icon name="phone" size={20} />
+                                <a href="tel:01200776377">01200776377</a>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 className="footer-title">وقت العمل</h4>
+                            <div className="footer-hours">
+                                <Icon name="clock" size={20} />
+                                <span>مفتوح 24 ساعة</span>
+                            </div>
+                            <p style={{ color: '#fed7aa', fontSize: '0.875rem' }}>طوال أيام الأسبوع</p>
+                            <div className="footer-contact" style={{ marginTop: '1rem' }}>
+                                <Icon name="mapPin" size={20} />
+                                <span style={{ color: '#fed7aa' }}>الإسكندرية، مصر</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="footer-bottom">
+                        <div className="footer-bottom-content">
+                            <p>© {new Date().getFullYear()} Afandina Cafe. جميع الحقوق محفوظة.</p>
+                            <div className="footer-bottom-links">
+                                <button>الخصوصية</button>
+                                <span>|</span>
+                                <button>الشروط والأحكام</button>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            );
+        };
+        
+        // App Component
+        const App = () => {
+            return (
+                <div>
+                    <Header />
+                    <main>
+                        <Hero />
+                        <Menu />
+                        <WorkingHours />
+                        <Branches />
+                        <Comments />
+                        <Management />
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+        
+        // Render
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
